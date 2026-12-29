@@ -99,3 +99,17 @@ header.stuck { padding-top: 8px; padding-bottom: 8px; background: #fff; box-shad
 .to-top { position: fixed; right: 20px; bottom: 96px; z-index: 40; width: 48px; height: 48px; border: 2px solid #ffa614; border-radius: 50%; background: #071540; color: #fff; font-size: 1.4rem; cursor: pointer; animation: heroFade .3s ease; }
 .review-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; width: 100%; grid-column: 1 / -1; }
 .review-list blockquote { margin: 0; padding: 20px; border-radius: 16px; background: #fff; color: #071540; box-shadow: 0 8px 26px #07154018; }
+
+/* Review slider */
+.reviews.rv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; align-items: center; }
+.rv-stars { display: block; color: #ffa614; font-size: 1.3rem; letter-spacing: 2px; }
+.rv-card { padding: 20px; border-radius: 18px; background: #fff; color: #071540; box-shadow: 0 10px 30px #07154020; }
+.rv-body { display: flex; gap: 16px; align-items: center; min-height: 110px; color: inherit; text-decoration: none; animation: heroFade .6s ease; }
+.rv-body q { display: block; margin: 6px 0; font-style: italic; }
+.rv-body b { display: block; }
+.rv-face { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #071540; color: #ffa614; font-size: 1.5rem; font-weight: 800; }
+.rv-nav { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 12px; }
+.rv-nav button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: #071540; color: #fff; cursor: pointer; }
+.rv-nav .dot { width: 11px; height: 11px; padding: 0; background: #c5cce0; }
+.rv-nav .dot.on { background: #ffa614; }
+@media (max-width: 800px) { .reviews.rv { grid-template-columns: minmax(0, 1fr); } }

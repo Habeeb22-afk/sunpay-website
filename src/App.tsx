@@ -30,6 +30,7 @@ const SOCIALS = [
 const CLIENT_REVIEWS: { name: string; stars?: number; text: string }[] = [
   { name: "Shukurat Busari", stars: 5, text: "Their work is so excellent 👏" },
   { name: "Victor Ako", stars: 5, text: "" },
+  { name: "Alani Olanisebe", stars: 5, text: "Reliable service, good communication and quality work. Definitely a company worth recommending!" },
 ];
 
 const EMAIL = "sunpayintegratedpower@gmail.com";
@@ -240,29 +241,47 @@ function Projects({ all = false }) {
   );
 }
 
-const Reviews = () => (
-  <div className="reviews">
-    {CLIENT_REVIEWS.length > 0 && (
-      <div className="review-list">
-        {CLIENT_REVIEWS.map((r) => (
-          <blockquote key={r.name + r.text}>
-            {r.stars && <span className="stars">{"★".repeat(r.stars)}</span>}
-            {r.text && <p>{r.text}</p>}{!r.text && <br />}
-            <b>{r.name}</b>
-          </blockquote>
-        ))}
+const PROFILE = "https://g.page/r/Cb4ojqkhiEemEBM";
+
+function Reviews({ full = false }) {
+  const to = full ? PROFILE : "#testimonials";
+  const tab = full ? "_blank" : undefined;
+  const [n, setN] = useState(0);
+  const total = CLIENT_REVIEWS.length;
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setN((n + 1) % total), 6000);
+    return () => window.clearTimeout(timer);
+  }, [n, total]);
+
+  const r = CLIENT_REVIEWS[n];
+
+  return (
+    <div className="reviews rv">
+      <div>
+        <h2>What Our Clients Say</h2>
+        <p>Real feedback from our customers.</p>
+        <p className="rv-stars">★★★★★</p>
+        <a className="more" href={to} target={tab} rel="noreferrer">{full ? "See us on Google" : "View all reviews"} →</a>
       </div>
-    )}
-    <div>
-      <h2>What Our Clients Say</h2>
-      <p>Real feedback from our customers.</p>
+      <div className="rv-card">
+        <a key={n} className="rv-body" href={to} target={tab} rel="noreferrer">
+          <span className="rv-face">{r.name[0]}</span>
+          <span>
+            {r.stars && <span className="rv-stars">{"★".repeat(r.stars)}</span>}
+            {r.text && <q>{r.text}</q>}
+            <b>— {r.name}</b>
+          </span>
+        </a>
+        <div className="rv-nav">
+          <button onClick={() => setN((n - 1 + total) % total)} aria-label="Previous review">‹</button>
+          {CLIENT_REVIEWS.map((c, i) => <button key={c.name} className={i === n ? "dot on" : "dot"} onClick={() => setN(i)} aria-label={`Review ${i + 1}`} />)}
+          <button onClick={() => setN((n + 1) % total)} aria-label="Next review">›</button>
+        </div>
+      </div>
     </div>
-    <div className="card quote">
-      <p>Have we worked for you? Tell others about your experience.</p>
-      <a className="more" href={REVIEWS} target="_blank" rel="noreferrer">Read or leave a review →</a>
-    </div>
-  </div>
-);
+  );
+}
 
 function Testimonials() {
   function share(e: FormEvent<HTMLFormElement>) {
@@ -273,7 +292,8 @@ function Testimonials() {
 
   return (
     <div className="page">
-      <Reviews />
+      <Reviews full />
+      <p><a className="btn" href={REVIEWS} target="_blank" rel="noreferrer">Write a review on Google →</a></p>
       <form className="card review-form" onSubmit={share}>
         <h2 className="line">Share your experience</h2>
         <input name="name" placeholder="Your name or organisation" aria-label="Your name" required />
