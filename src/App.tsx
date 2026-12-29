@@ -25,8 +25,15 @@ const SOCIALS = [
 ];
 // =========================
 
+// Add real customer reviews here (with their permission), one per line, like:
+// { name: "Customer name", stars: 5, text: "What they said." },
+const CLIENT_REVIEWS: { name: string; stars?: number; text: string }[] = [
+  { name: "Shukurat Busari", stars: 5, text: "Their work is so excellent 👏" },
+  { name: "Victor Ako", stars: 5, text: "" },
+];
+
 const EMAIL = "sunpayintegratedpower@gmail.com";
-const REVIEWS = "https://www.google.com/maps/search/?api=1&query=SUN-PAY+INTEGRATED+POWER+SOLUTIONS+LIMITED";
+const REVIEWS = "https://g.page/r/Cb4ojqkhiEemEBM/review";
 const wa = (t: string) => `https://wa.me/2348160465881?text=${encodeURIComponent(t)}`;
 const Brand = () => (
   <span className="brand">
@@ -235,10 +242,20 @@ function Projects({ all = false }) {
 
 const Reviews = () => (
   <div className="reviews">
+    {CLIENT_REVIEWS.length > 0 && (
+      <div className="review-list">
+        {CLIENT_REVIEWS.map((r) => (
+          <blockquote key={r.name + r.text}>
+            {r.stars && <span className="stars">{"★".repeat(r.stars)}</span>}
+            {r.text && <p>{r.text}</p>}{!r.text && <br />}
+            <b>{r.name}</b>
+          </blockquote>
+        ))}
+      </div>
+    )}
     <div>
       <h2>What Our Clients Say</h2>
       <p>Real feedback from our customers.</p>
-      <p><span className="stars">★★★★★</span> <b>5.0</b> on Google (1 review)</p>
     </div>
     <div className="card quote">
       <p>Have we worked for you? Tell others about your experience.</p>
@@ -349,6 +366,14 @@ export default function App() {
 
   const [hash, setHash] = useState(window.location.hash);
   const [open, setOpen] = useState(false);
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    const scrolled = () => setScrollY(window.scrollY);
+    scrolled();
+    window.addEventListener("scroll", scrolled, { passive: true });
+    return () => window.removeEventListener("scroll", scrolled);
+  }, []);
 
   useEffect(() => {
     const change = () => { setHash(window.location.hash); setOpen(false); window.scrollTo(0, 0); };
@@ -363,7 +388,7 @@ export default function App() {
 
   return (
     <>
-      <header className={page === "home" ? "over" : ""}>
+      <header className={`${page === "home" ? "over" : ""} ${scrollY > 40 ? "stuck" : ""}`}>
         <div className="bar">
           <a href="#home"><Brand /></a>
           <nav className={open ? "open" : ""}>{links}</nav>
@@ -429,6 +454,9 @@ export default function App() {
         </div>
         <p>© 2026 SUN-PAY INTEGRATED POWER SOLUTIONS. All rights reserved.</p>
       </footer>
+      {scrollY > 400 && (
+        <button className="to-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top">↑</button>
+      )}
       <a className="float" href={wa("Hello Sun-Pay!")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><FaWhatsapp /></a>
     </>
   );
