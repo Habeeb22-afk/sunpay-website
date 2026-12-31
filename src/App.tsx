@@ -21,7 +21,7 @@ import "./extra.css";
 const FORM_KEY = "71805abb-bdf6-462e-a033-2750a168cb0b";
 const SOCIALS = [
   { url: "", label: "Facebook", icon: <FaFacebookF /> },
-  { url: "", label: "Instagram", icon: <FaInstagram /> },
+  { url: "https://www.instagram.com/sunpayintegratedpowersolutions/", label: "Instagram", icon: <FaInstagram /> },
 ];
 // =========================
 
